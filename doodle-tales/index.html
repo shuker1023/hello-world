@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doodle Tales — your child's drawing becomes tonight's bedtime story</title>
+<meta name="description" content="Upload a child's drawing, pick a hero and a mood, and hear a gentle bedtime story narrated aloud. No login. The drawing never leaves your device.">
+<style>
+  :root{--ink:#2b2340;--paper:#fff8ec;--accent:#e4572e;--accent2:#2a9d8f;--card:#ffffff;--muted:#6b6480}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(180deg,#1d1b3a 0,#3a2d5c 220px,var(--paper) 221px);color:var(--ink)}
+  header{color:#fff;text-align:center;padding:34px 16px 26px}
+  header .stars{letter-spacing:14px;font-size:14px;opacity:.85}
+  h1{margin:8px 0 4px;font-size:clamp(34px,7vw,54px)}
+  header p{margin:0 auto;max-width:560px;font-size:17px;line-height:1.5;opacity:.94}
+  main{max-width:880px;margin:0 auto;padding:18px 16px 48px}
+  .card{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 8px 28px rgba(43,35,64,.14);margin-bottom:16px}
+  .step{font-family:system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  h2{margin:6px 0 14px;font-size:22px}
+  .drop{border:2px dashed #c9bfe0;border-radius:14px;padding:16px;text-align:center;background:#faf6ff}
+  .drop img{max-width:100%;max-height:320px;border-radius:10px;display:block;margin:0 auto 10px}
+  button,.btn{font-family:system-ui,sans-serif;font-size:16px;font-weight:600;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;background:var(--accent);color:#fff}
+  button.secondary{background:#efe9fb;color:var(--ink)}
+  button.teal{background:var(--accent2)}
+  button:active{transform:scale(.98)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  label{font-family:system-ui,sans-serif;font-size:14px;font-weight:600;display:block;margin:0 0 6px}
+  select,input[type=text]{font-size:16px;padding:10px 12px;border:1.5px solid #d8d0ea;border-radius:10px;width:100%;background:#fff;font-family:inherit}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+  #palette{display:flex;gap:8px;justify-content:center;margin-top:10px;min-height:26px}
+  .sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+  #story{font-size:19px;line-height:1.75;white-space:pre-wrap}
+  #storyTitle{font-size:26px;margin:0 0 10px}
+  .muted{color:var(--muted);font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}
+  .hidden{display:none}
+  footer{text-align:center;color:var(--muted);font-family:system-ui,sans-serif;font-size:13px;padding:0 16px 34px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div class="stars">✦ ✦ ✦</div>
+  <h1>Doodle Tales</h1>
+  <p>Your child's drawing becomes tonight's bedtime story — read aloud, in about fifteen seconds. No login, and the drawing never leaves this device.</p>
+</header>
+<main>
+  <section class="card">
+    <div class="step">Step 1 · The drawing</div>
+    <h2>Start with a doodle</h2>
+    <div class="drop">
+      <img id="preview" alt="Your child's drawing">
+      <div class="row" style="justify-content:center">
+        <label class="btn" for="file" style="margin:0">📷 Use our drawing</label>
+        <input id="file" type="file" accept="image/*" class="hidden">
+        <button class="secondary" id="sampleBtn" type="button">Try the sample bunny</button>
+      </div>
+      <div id="palette" aria-label="Colours found in the drawing"></div>
+      <p class="muted" id="paletteNote">We read the drawing's colours right here in your browser — they become places in the story.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="step">Step 2 · Tonight's flavour</div>
+    <h2>Who is it about?</h2>
+    <div class="grid">
+      <div><label for="child">Child's name (optional)</label><input id="child" type="text" placeholder="e.g. Mia" maxlength="24"></div>
+      <div><label for="hero">Hero</label><select id="hero">
+        <option value="bunny">🐰 A small bunny</option><option value="fox">🦊 A curious fox</option>
+        <option value="dragon">🐲 A gentle dragon</option><option value="robot">🤖 A kind little robot</option>
+        <option value="cat">🐱 A sleepy cat</option></select></div>
+      <div><label for="place">Where</label><select id="place">
+        <option value="forest">🌲 A whispering forest</option><option value="sea">🌊 By the quiet sea</option>
+        <option value="moon">🌙 On the moon</option><option value="garden">🌻 A grandmother's garden</option>
+        <option value="train">🚂 A night train</option></select></div>
+      <div><label for="mood">Feeling</label><select id="mood">
+        <option value="brave">💪 A little bit brave</option><option value="kind">💛 Kind to a friend</option>
+        <option value="curious">🔍 Curious about everything</option><option value="sleepy">😴 Extra sleepy</option></select></div>
+      <div><label for="lang">Story language</label><select id="lang">
+        <option value="en">English</option><option value="zh">中文</option></select></div>
+    </div>
+    <div class="row" style="margin-top:18px">
+      <button id="makeBtn" type="button">✨ Make tonight's story</button>
+      <span class="muted">Same drawing + same choices = same story, so a favourite can be re-read exactly.</span>
+    </div>
+  </section>
+
+  <section class="card hidden" id="storyCard">
+    <div class="step">Step 3 · Lights low</div>
+    <h2 id="storyTitle"></h2>
+    <div id="story"></div>
+    <div class="row" style="margin-top:18px">
+      <button class="teal" id="readBtn" type="button">🔊 Read it aloud</button>
+      <button class="secondary" id="stopBtn" type="button">Stop</button>
+      <button class="secondary" id="againBtn" type="button">↻ A different ending</button>
+      <button class="secondary" id="saveBtn" type="button">⬇ Save the story</button>
+    </div>
+    <p class="muted" id="voiceNote"></p>
+  </section>
+</main>
+<footer>Built for Merry Shipmas 2026 · Open build · Stories are woven on-device from your drawing's colours — no account, no uploads, no tracking.</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let colours=[], seedSalt=0, currentStory="", currentTitle="";
+
+/* sample bunny drawing (inline SVG -> data URL) */
+const sampleSVG=`<svg xmlns='http://www.w3.org/2000/svg' width='640' height='480'><rect width='640' height='480' fill='#fff6e0'/><circle cx='540' cy='80' r='42' fill='#f4b942'/><rect y='380' width='640' height='100' fill='#7bc47f'/><ellipse cx='300' cy='330' rx='95' ry='70' fill='#ffffff' stroke='#444' stroke-width='5'/><circle cx='395' cy='270' r='48' fill='#ffffff' stroke='#444' stroke-width='5'/><ellipse cx='375' cy='185' rx='16' ry='55' fill='#ffffff' stroke='#444' stroke-width='5'/><ellipse cx='418' cy='185' rx='16' ry='55' fill='#f6c6d8' stroke='#444' stroke-width='5'/><circle cx='410' cy='262' r='6' fill='#222'/><circle cx='440' cy='278' r='7' fill='#e4572e'/><path d='M120 380 q10-70 40-90 q-5 60 15 90z' fill='#e4572e'/><path d='M150 300 q-25-35-45-30 q25 5 35 35z' fill='#2a9d8f'/><circle cx='90' cy='90' r='16' fill='#7fb3e8'/><circle cx='140' cy='70' r='12' fill='#7fb3e8'/></svg>`;
+const sampleURL="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sampleSVG);
+
+function setImage(src){
+  const img=$("preview"); img.src=src;
+  img.onload=()=>analyse(img);
+}
+function analyse(img){
+  try{
+    const c=document.createElement("canvas"); c.width=c.height=48;
+    const x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(img,0,0,48,48);
+    const d=x.getImageData(0,0,48,48).data, buckets=new Map();
+    for(let i=0;i<d.length;i+=16){
+      const r=d[i],g=d[i+1],b=d[i+2];
+      if(r>242&&g>242&&b>242) continue;              /* skip paper white */
+      const key=[r,g,b].map(v=>Math.round(v/64)*64).join(",");
+      buckets.set(key,(buckets.get(key)||0)+1);
+    }
+    colours=[...buckets.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5)
+      .map(([k])=>k.split(",").map(Number));
+  }catch(e){ colours=[]; }
+  $("palette").innerHTML=colours.map(([r,g,b])=>`<span class="sw" style="background:rgb(${r},${g},${b})"></span>`).join("");
+  $("paletteNote").textContent=colours.length
+    ? "Found "+colours.length+" colours in this drawing — listen for them in the story."
+    : "No strong colours found — the story will borrow colours from the night sky instead.";
+}
+$("file").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>setImage(r.result); r.readAsDataURL(f);
+});
+$("sampleBtn").addEventListener("click",()=>setImage(sampleURL));
+setImage(sampleURL);
+
+/* colour naming */
+function colourName([r,g,b],lang){
+  const mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+  const en=mx<70?"midnight-black":mx-mn<28?(mx>180?"cloud-white":"stone-grey")
+    :r===mx?(g>b+40?"sunset-orange":"berry-red"):g===mx?"leaf-green":"sky-blue";
+  const zh={"midnight-black":"午夜黑","cloud-white":"云朵白","stone-grey":"石头灰","sunset-orange":"晚霞橙",
+    "berry-red":"莓果红","leaf-green":"叶子绿","sky-blue":"天空蓝"};
+  return lang==="zh"?zh[en]:en;
+}
+/* deterministic pick so re-reads match */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function pick(arr,seed,n){return arr[(seed>>>(n*5))%arr.length]}
+
+const HERO={en:{bunny:["Bibo","a small bunny with very long ears"],fox:["Fenn","a curious fox with a tail like a paintbrush"],
+  dragon:["Puff","a gentle dragon who was afraid of his own sneeze"],robot:["Beep","a kind little robot with a warm light in his chest"],
+  cat:["Momo","a sleepy cat who collected soft places"]},
+ zh:{bunny:["比波","一只耳朵很长的小兔子"],fox:["芬芬","一只尾巴像画笔的好奇小狐狸"],
+  dragon:["噗噗","一条怕自己打喷嚏的温柔小龙"],robot:["哔哔","一个胸口有暖光的善良小机器人"],
+  cat:["默默","一只到处收集柔软角落的困困猫"]}};
+const PLACE={en:{forest:"the whispering forest",sea:"the quiet sea",moon:"the soft side of the moon",
+  garden:"Grandmother's garden",train:"the little night train"},
+ zh:{forest:"会说悄悄话的森林",sea:"安安静静的海边",moon:"月亮柔软的那一面",garden:"奶奶的花园",train:"小小的夜班火车"}};
+
+function buildStory(){
+  const lang=$("lang").value, heroKey=$("hero").value, placeKey=$("place").value, mood=$("mood").value;
+  const child=$("child").value.trim();
+  const seed=hash(heroKey+placeKey+mood+child+colours.flat().join("-")+seedSalt);
+  const [name,desc]=HERO[lang][heroKey], place=PLACE[lang][placeKey];
+  const cols=(colours.length?colours:[[244,185,66],[42,157,143],[127,179,232]]).map(c=>colourName(c,lang));
+  const c1=cols[0],c2=cols[1]||cols[0],c3=cols[2]||cols[0];
+  const friend=pick(lang==="zh"?["一只提着小灯笼的萤火虫","一位慢慢走路的老乌龟","一只只说真话的猫头鹰","一颗掉进草丛的小星星"]
+                               :["a firefly carrying a tiny lantern","an old turtle who was never in a hurry","an owl who only ever told the truth","a small star that had tumbled into the grass"],seed,1);
+  const lost=pick(lang==="zh"?["一颗会唱歌的纽扣","一把打开晚安的钥匙","一封写给月亮的信","一只装满梦的玻璃瓶"]
+                             :["a button that hummed lullabies","the key that locks up the night","a letter addressed to the moon","a glass jar full of dreams"],seed,2);
+  const brave=mood==="brave",kind=mood==="kind",curious=mood==="curious";
+  if(lang==="zh"){
+    currentTitle=`${name}和${c1}的晚安`;
+    currentStory=
+`在${place}边上，住着${desc}，大家叫它${name}。${child?child+"的画里，":"今晚的画里，"}${c1}是最先醒来的颜色，它把小路染得暖暖的，好像在说：走这边，慢慢走。\n\n`+
+`那天晚上，${name}在${c2}的草丛里发现了${lost}。它轻轻碰了碰，听见里面传来很小很小的声音，像有人在被窝里翻了个身。${brave?"说实话，"+name+"的心跳得有点快。可是它想起一句话：害怕的时候，也可以一小步一小步地走。于是它迈出了第一小步。":kind?name+"没有自己留着它，而是想：谁丢了它，现在一定睡不着。它决定今晚就送回去。":curious?name+"把耳朵贴上去，问了三个问题：你从哪里来？你要去哪里？你为什么在唱歌？":name+"打了个大大的哈欠，可还是把"+lost+"抱在怀里，决定先送它回家，再睡觉。"}\n\n`+
+`半路上，它遇见了${friend}。"跟我来，"对方说，"${c3}的门只在大家都困了的时候打开。"他们一起走过${c2}的小桥，数了十颗星星，又把第十一颗留给了明天。\n\n`+
+`门打开的时候，里面没有宝藏，只有一张软软的床，和一句写在枕头边的话：今天你已经做得够好了。${name}把${lost}轻轻放下，钻进被窝，听着${place}慢慢安静下来。\n\n`+
+`晚安，${name}。晚安，${c1}、${c2}和${c3}。${child?"晚安，"+child+"。":""}明天醒来，画里的颜色还会等你。`;
+  }else{
+    currentTitle=`${name} and the ${c1} Goodnight`;
+    currentStory=
+`At the edge of ${place} lived ${desc}. Everyone called them ${name}. ${child?"In "+child+"'s drawing, ":"In tonight's drawing, "}the ${c1} woke up first, and it painted the little path warm, as if to say: this way, slowly does it.\n\n`+
+`That evening, in the ${c2} grass, ${name} found ${lost}. When ${name} touched it very gently, a tiny sound came from inside — like someone turning over under a blanket. ${brave?"To tell the truth, "+name+"'s heart was thumping. But "+name+" remembered: even when you are scared, you can walk in very small steps. So "+name+" took the first small step.":kind?name+" did not keep it. Somewhere, somebody who had lost it could not sleep. "+name+" decided to take it home tonight.":curious?name+" pressed an ear to it and asked three questions: Where did you come from? Where are you going? And why are you singing?":name+" yawned a huge yawn, but held "+lost+" close. First, take it home. Then, sleep."}\n\n`+
+`Halfway there, ${name} met ${friend}. "Follow me," said the friend. "The ${c3} door only opens when everybody is sleepy." Together they crossed the ${c2} bridge, counted ten stars, and saved the eleventh one for tomorrow.\n\n`+
+`When the door opened, there was no treasure inside — only a soft bed, and a note by the pillow that said: you have done enough for today. ${name} set ${lost} down gently, climbed in, and listened to ${place} grow quiet.\n\n`+
+`Goodnight, ${name}. Goodnight, ${c1}, ${c2} and ${c3}. ${child?"Goodnight, "+child+". ":""}Tomorrow, the colours in the drawing will be waiting for you.`;
+  }
+  $("storyTitle").textContent=currentTitle;
+  $("story").textContent=currentStory;
+  $("storyCard").classList.remove("hidden");
+  $("storyCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("makeBtn").addEventListener("click",()=>{seedSalt=0;buildStory()});
+$("againBtn").addEventListener("click",()=>{seedSalt++;buildStory()});
+$("readBtn").addEventListener("click",()=>{
+  if(!("speechSynthesis" in window)){$("voiceNote").textContent="This browser can't read aloud — the story above is ready for a grown-up voice.";return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(currentTitle+". "+currentStory);
+  u.lang=$("lang").value==="zh"?"zh-CN":"en-US"; u.rate=.92; u.pitch=1.02;
+  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(u.lang.slice(0,2)));
+  if(v)u.voice=v;
+  speechSynthesis.speak(u);
+  $("voiceNote").textContent="Reading aloud… tap Stop any time. A parent's voice works even better for the second reading.";
+});
+$("stopBtn").addEventListener("click",()=>{if("speechSynthesis" in window)speechSynthesis.cancel()});
+$("saveBtn").addEventListener("click",()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([currentTitle+"\n\n"+currentStory+"\n"],{type:"text/plain;charset=utf-8"}));
+  a.download="doodle-tale.txt"; a.click(); URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>
